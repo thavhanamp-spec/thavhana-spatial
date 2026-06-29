@@ -4,66 +4,73 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Portfolio", href: "/portfolio" },
-  { name: "Publications", href: "/publications" },
-  { name: "Contact", href: "/contact" },
-];
+import Logo from "@/components/ui/Logo";
+
+import { navigation } from "@/lib/constants/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-900/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          <span className="text-emerald-400">Thavhana</span>
-          <span className="text-white"> Spatial</span>
+
+        <Link href="/">
+          <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="font-medium text-slate-300 hover:text-emerald-400"
+              className="font-medium text-slate-300 transition hover:text-emerald-400"
             >
               {item.name}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href="/contact"
-          className="hidden rounded-lg bg-emerald-700 px-5 py-3 font-medium text-white transition hover:bg-emerald-800 md:block"
-        >
-          Let's Talk
-        </Link>
+        <div className="hidden lg:block">
+          <Link
+            href="/contact"
+            className="rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-700"
+          >
+            Book Consultation
+          </Link>
+        </div>
 
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-xl bg-emerald-600 px-5 py-3 text-white hover:bg-emerald-500"
+          className="rounded-xl border border-white/10 bg-slate-800 p-3 text-white lg:hidden"
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X /> : <Menu />}
         </button>
+
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white md:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4">
+        <div className="border-t border-white/10 bg-slate-900 lg:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-6">
+
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="py-3 font-medium text-slate-700"
                 onClick={() => setOpen(false)}
+                className="rounded-lg py-3 text-slate-300 transition hover:text-emerald-400"
               >
                 {item.name}
               </Link>
             ))}
+
+            <Link
+              href="/contact"
+              className="mt-6 rounded-xl bg-emerald-600 px-5 py-3 text-center font-semibold text-white"
+            >
+              Book Consultation
+            </Link>
+
           </nav>
         </div>
       )}

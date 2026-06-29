@@ -1,136 +1,84 @@
-import { ArrowRight, CheckCircle } from "lucide-react";
 import Button from "../ui/Button";
+import HeroImage from "./HeroImage";
 
-const features = [
-  "Earth Observation",
-  "GIS & Spatial Analysis",
-  "Climate Intelligence",
-  "Scientific Data Management",
-];
+import { company } from "@/lib/data/company";
+import { expertise } from "@/lib/data/company";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
-      {/* Background glow */}
-      <div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-900">
 
-      {/* Grid pattern */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
+      <div className="absolute inset-0 opacity-10">
 
-      <div className="relative mx-auto grid min-h-[88vh] max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2">
-        {/* LEFT */}
+        <div
+          className="h-full w-full"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+
+      </div>
+
+      <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-20 px-6 py-20 lg:grid-cols-2">
+
         <div>
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-            THAVHANA SPATIAL
+
+          <p className="mb-5 uppercase tracking-[0.35em] text-emerald-400">
+
+            {company.name}
+
           </p>
 
-          <h1 className="text-5xl font-extrabold leading-tight md:text-7xl">
-            Turning
-            <span className="block text-emerald-400">
-              Geospatial Data
-            </span>
-            into Strategic Decisions
+          <h1 className="text-5xl font-extrabold leading-tight text-white md:text-7xl">
+
+            {company.tagline}
+
           </h1>
 
           <p className="mt-8 max-w-xl text-xl leading-9 text-slate-300">
-            Delivering advanced GIS, Earth Observation,
-            environmental intelligence and scientific consulting
-            to organisations worldwide.
+
+            {company.description}
+
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-5">
+          <div className="mt-10 flex flex-wrap gap-4">
+
             <Button href="/contact">
               Book Consultation
             </Button>
 
-            <Button href="/services" variant="secondary">
-              Our Services
+            <Button
+              href="/services"
+              variant="secondary"
+            >
+              Explore Services
             </Button>
+
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {features.map((feature) => (
-              <div
-                key={feature}
-                className="flex items-center gap-3"
+          <div className="mt-12 flex flex-wrap gap-3">
+
+            {expertise.map((item) => (
+
+              <span
+                key={item}
+                className="rounded-full bg-white/10 px-4 py-2 text-sm text-white"
               >
-                <CheckCircle
-                  className="text-emerald-400"
-                  size={22}
-                />
-
-                <span>{feature}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* RIGHT */}
-        <div className="flex justify-center">
-          <div className="rounded-3xl border border-white/10 bg-white/10 p-10 backdrop-blur-xl shadow-2xl">
-            <div className="grid grid-cols-2 gap-6">
-
-              <div className="rounded-xl bg-slate-800 p-6">
-                <h3 className="text-3xl font-bold text-emerald-400">
-                  GIS
-                </h3>
-
-                <p className="mt-2 text-slate-300">
-                  Spatial Analysis
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-slate-800 p-6">
-                <h3 className="text-3xl font-bold text-emerald-400">
-                  EO
-                </h3>
-
-                <p className="mt-2 text-slate-300">
-                  Satellite Data
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-slate-800 p-6">
-                <h3 className="text-3xl font-bold text-emerald-400">
-                  FAIR
-                </h3>
-
-                <p className="mt-2 text-slate-300">
-                  Scientific Data
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-slate-800 p-6">
-                <h3 className="text-3xl font-bold text-emerald-400">
-                  ESG
-                </h3>
-
-                <p className="mt-2 text-slate-300">
-                  Sustainability
-                </p>
-              </div>
-
-            </div>
-
-            <div className="mt-8 flex items-center gap-3 rounded-xl bg-emerald-600 p-5">
-
-              <ArrowRight />
-
-              <span className="font-semibold">
-                Trusted scientific expertise for better decisions
+                {item}
               </span>
 
-            </div>
+            ))}
+
           </div>
+
         </div>
+
+        <HeroImage />
+
       </div>
+
     </section>
   );
 }

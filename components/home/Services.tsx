@@ -1,51 +1,5 @@
 import SectionHeading from "../ui/SectionHeading";
-import {
-  Globe,
-  Satellite,
-  Trees,
-  Database,
-  FileText,
-  GraduationCap,
-} from "lucide-react";
-
-const services = [
-  {
-    title: "Geospatial Analysis",
-    description:
-      "Spatial analysis, GIS modelling, suitability mapping and decision support.",
-    icon: Globe,
-  },
-  {
-    title: "Earth Observation",
-    description:
-      "Satellite imagery analysis, land cover classification and forest monitoring.",
-    icon: Satellite,
-  },
-  {
-    title: "Environmental Intelligence",
-    description:
-      "Climate adaptation, biodiversity assessments and ecosystem monitoring.",
-    icon: Trees,
-  },
-  {
-    title: "Scientific Data",
-    description:
-      "Research data management, FAIR principles and metadata standards.",
-    icon: Database,
-  },
-  {
-    title: "Research & Writing",
-    description:
-      "Scientific publications, technical reports and grant proposals.",
-    icon: FileText,
-  },
-  {
-    title: "Training & Advisory",
-    description:
-      "Capacity building, GIS training and technical workshops.",
-    icon: GraduationCap,
-  },
-];
+import { services } from "@/lib/data/services";
 
 export default function Services() {
   return (
@@ -53,32 +7,47 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Services"
-          title="How We Can Help"
-          description="Helping organisations transform complex spatial and environmental data into practical, evidence-based decisions."
+          title="Expert Geospatial Consulting"
+          description="Supporting governments, NGOs, researchers and industry with advanced geospatial solutions."
         />
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="mb-6 inline-flex rounded-xl bg-emerald-100 p-4">
-                <service.icon
-                 className="h-8 w-8 text-emerald-700"
-                 strokeWidth={2}
-                />
+        <div className="grid gap-8 lg:grid-cols-3">
+          {services.map((service) => {
+            const Icon = service.icon;
+
+            return (
+              <div
+                key={service.title}
+                className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-emerald-600 hover:shadow-2xl"
+              >
+                <div className="mb-6 inline-flex rounded-xl bg-emerald-100 p-4 transition group-hover:bg-emerald-700">
+                  <Icon
+                    className="h-8 w-8 text-emerald-700 group-hover:text-white"
+                    strokeWidth={2}
+                  />
+                </div>
+
+                <h3 className="mb-4 text-2xl font-bold text-slate-900">
+                  {service.title}
+                </h3>
+
+                <p className="leading-8 text-slate-600">
+                  {service.short}
+                </p>
+
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {service.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full bg-slate-100 px-3 py-1 text-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <h3 className="mb-4 text-2xl font-bold text-slate-900">
-                {service.title}
-              </h3>
-
-              <p className="leading-8 text-slate-600">
-                {service.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

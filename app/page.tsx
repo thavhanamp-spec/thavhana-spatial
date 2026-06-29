@@ -7,6 +7,10 @@ import Industries from "@/components/home/Industries";
 import WhyUs from "@/components/home/WhyUs";
 import Services from "@/components/home/Services";
 import CTA from "@/components/home/CTA";
+import Portfolio from "@/components/home/Portfolio";
+import PublicationsPreview from "@/components/home/PublicationsPreview";
+import GlobalReach from "@/components/home/GlobalReach";
+import ExpertiseMetrics from "@/components/home/ExpertiseMetrics";
 
 export default function Home() {
   return (
@@ -15,11 +19,16 @@ export default function Home() {
 
       <main>
         <Hero />
+        <ExpertiseMetrics />
         <Stats />
         <Industries />
         <WhyUs />
         <Services />
+        <Portfolio />
+        <GlobalReach />
+        <PublicationsPreview />
         <CTA />
+        
       </main>
 
       <Footer />
