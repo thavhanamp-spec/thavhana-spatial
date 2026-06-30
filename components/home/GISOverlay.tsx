@@ -1,84 +1,65 @@
 export default function GISOverlay() {
   return (
     <svg
-      className="absolute inset-0 h-full w-full"
-      viewBox="0 0 900 900"
+      className="absolute inset-0 h-full w-full pointer-events-none"
+      viewBox="0 0 1600 900"
       preserveAspectRatio="none"
     >
-      {/* Grid */}
-      <g opacity="0.18" stroke="white">
+      <defs>
+        <linearGradient id="gisLine" x1="0%" x2="100%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.07" />
+          <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.07" />
+        </linearGradient>
+      </defs>
 
-        {Array.from({ length: 15 }).map((_, i) => (
-          <line
-            key={`v-${i}`}
-            x1={i * 60}
-            y1="0"
-            x2={i * 60}
-            y2="900"
-            strokeWidth="1"
-          />
-        ))}
-
-        {Array.from({ length: 15 }).map((_, i) => (
-          <line
-            key={`h-${i}`}
-            x1="0"
-            y1={i * 60}
-            x2="900"
-            y2={i * 60}
-            strokeWidth="1"
-          />
-        ))}
-
-      </g>
-
-      {/* Area of Interest */}
-
-      <polygon
-        points="170,180 420,140 520,330 280,410"
-        fill="rgba(16,185,129,.18)"
-        stroke="#10B981"
-        strokeWidth="3"
-      />
-
-      {/* Flight path */}
+      {/* Contour Lines */}
 
       <path
-        d="M80 730 C220 560 380 590 720 260"
+        d="M-100 180 C200 120 500 260 820 180 C1120 120 1400 220 1750 150"
         fill="none"
-        stroke="#38BDF8"
-        strokeWidth="4"
-        strokeDasharray="10 10"
-      />
-
-      {/* Observation points */}
-
-      <circle cx="230" cy="230" r="8" fill="#10B981" />
-      <circle cx="360" cy="300" r="8" fill="#10B981" />
-      <circle cx="470" cy="240" r="8" fill="#10B981" />
-      <circle cx="610" cy="360" r="8" fill="#38BDF8" />
-
-      {/* Contours */}
-
-      <path
-        d="M80 140
-           C180 110 290 180 420 160
-           S650 190 810 120"
-        stroke="white"
-        strokeOpacity=".35"
+        stroke="url(#gisLine)"
         strokeWidth="2"
-        fill="none"
       />
 
       <path
-        d="M40 190
-           C150 170 260 220 390 210
-           S650 240 850 170"
-        stroke="white"
-        strokeOpacity=".25"
-        strokeWidth="2"
+        d="M-100 260 C250 190 520 320 860 250 C1180 180 1420 300 1750 240"
         fill="none"
+        stroke="url(#gisLine)"
+        strokeWidth="2"
       />
+
+      <path
+        d="M-100 340 C220 280 560 410 880 330 C1200 260 1450 360 1750 320"
+        fill="none"
+        stroke="url(#gisLine)"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M-100 430 C250 360 620 470 980 420 C1280 380 1500 460 1750 410"
+        fill="none"
+        stroke="url(#gisLine)"
+        strokeWidth="2"
+      />
+
+      {/* Flight Path */}
+
+      <path
+        d="M180 620 C500 520 900 420 1420 220"
+        fill="none"
+        stroke="#22d3ee"
+        strokeOpacity="0.25"
+        strokeWidth="2"
+        strokeDasharray="8 10"
+      >
+        <animate
+          attributeName="stroke-dashoffset"
+          from="18"
+          to="0"
+          dur="1.5s"
+          repeatCount="indefinite"
+        />
+      </path>
     </svg>
   );
 }

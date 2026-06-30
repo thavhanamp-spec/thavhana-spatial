@@ -24,3 +24,12 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+@keyframes scan {
+  from {
+    transform: translateX(-50px);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 50px));
+  }
+}

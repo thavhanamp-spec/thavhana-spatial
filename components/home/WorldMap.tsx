@@ -1,163 +1,253 @@
+import Image from "next/image";
+
 export default function WorldMap() {
   return (
-    <div className="mx-auto mt-16 max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+    <div className="relative mx-auto mt-12 h-[650px] w-full max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 shadow-2xl">
 
-      <div className="relative h-[520px] w-full">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800" />
 
-        {/* Ocean */}
-        <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-white to-emerald-50" />
+      {/* World SVG */}
+      <Image
+        src="/maps/world.svg"
+        alt="World map"
+        fill
+        priority
+        className="object-contain p-10 opacity-30"
+      />
 
-        {/* Latitude lines */}
-        <svg
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1200 520"
+      {/* Grid Overlay */}
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 1200 650"
+      >
+
+        <defs>
+
+          <linearGradient id="route" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#10B981" />
+            <stop offset="100%" stopColor="#38BDF8" />
+          </linearGradient>
+
+        </defs>
+
+        {/* GRID */}
+
+        {Array.from({ length: 7 }).map((_, i) => (
+          <line
+            key={`lat-${i}`}
+            x1="0"
+            y1={90 + i * 70}
+            x2="1200"
+            y2={90 + i * 70}
+            stroke="white"
+            strokeOpacity=".05"
+          />
+        ))}
+
+        {Array.from({ length: 13 }).map((_, i) => (
+          <line
+            key={`lon-${i}`}
+            x1={80 + i * 80}
+            y1="0"
+            x2={80 + i * 80}
+            y2="650"
+            stroke="white"
+            strokeOpacity=".05"
+          />
+        ))}
+
+        {/* ROUTES */}
+
+        <path
+          d="M605 120 C520 200 530 300 675 465"
+          stroke="url(#route)"
+          strokeWidth="4"
+          fill="none"
+          strokeDasharray="12 10"
+        />
+
+        <path
+          d="M605 120 C700 120 850 140 1035 170"
+          stroke="url(#route)"
+          strokeWidth="4"
+          fill="none"
+          strokeDasharray="12 10"
+        />
+
+        <path
+          d="M675 465 C700 430 850 320 1035 170"
+          stroke="url(#route)"
+          strokeWidth="4"
+          fill="none"
+          strokeDasharray="12 10"
+        />
+
+        {/* GERMANY */}
+
+        <circle
+          cx="600"
+          cy="120"
+          r="10"
+          fill="#10B981"
+        />
+
+        <circle
+          cx="505"
+          cy="120"
+          r="18"
+          fill="#10B981"
+          opacity=".25"
         >
-          {Array.from({ length: 8 }).map((_, i) => (
-            <line
-              key={i}
-              x1="0"
-              y1={70 + i * 55}
-              x2="1200"
-              y2={70 + i * 55}
-              stroke="#CBD5E1"
-              strokeWidth="1"
-              opacity="0.5"
-            />
-          ))}
-
-          {Array.from({ length: 12 }).map((_, i) => (
-            <line
-              key={`v-${i}`}
-              x1={100 + i * 90}
-              y1="0"
-              x2={100 + i * 90}
-              y2="520"
-              stroke="#CBD5E1"
-              strokeWidth="1"
-              opacity="0.4"
-            />
-          ))}
-
-          {/* Europe */}
-          <ellipse
-            cx="470"
-            cy="120"
-            rx="60"
-            ry="40"
-            fill="#D1FAE5"
-            stroke="#10B981"
+          <animate
+            attributeName="r"
+            values="10;22;10"
+            dur="2s"
+            repeatCount="indefinite"
           />
+        </circle>
 
-          {/* Africa */}
-          <ellipse
-            cx="520"
-            cy="260"
-            rx="75"
-            ry="105"
-            fill="#D1FAE5"
-            stroke="#10B981"
+        {/* SOUTH AFRICA */}
+
+        <circle
+          cx="675"
+          cy="465"
+          r="10"
+          fill="#10B981"
+        />
+
+        <circle
+          cx="675"
+          cy="465"
+          r="18"
+          fill="#10B981"
+          opacity=".25"
+        >
+          <animate
+            attributeName="r"
+            values="10;22;10"
+            dur="2s"
+            repeatCount="indefinite"
           />
+        </circle>
 
-          {/* North America */}
-          <ellipse
-            cx="210"
-            cy="120"
-            rx="90"
-            ry="60"
-            fill="#E2E8F0"
+        {/* GLOBAL */}
+
+        <circle
+          cx="1035"
+          cy="170"
+          r="10"
+          fill="#38BDF8"
+        />
+
+        <circle
+          cx="1035"
+          cy="170"
+          r="18"
+          fill="#38BDF8"
+          opacity=".25"
+        >
+          <animate
+            attributeName="r"
+            values="10;22;10"
+            dur="2s"
+            repeatCount="indefinite"
           />
+        </circle>
 
-          {/* South America */}
-          <ellipse
-            cx="280"
-            cy="290"
-            rx="55"
-            ry="90"
-            fill="#E2E8F0"
-          />
+      </svg>
 
-          {/* Asia */}
-          <ellipse
-            cx="760"
-            cy="150"
-            rx="150"
-            ry="75"
-            fill="#E2E8F0"
-          />
+      {/* Germany */}
 
-          {/* Australia */}
-          <ellipse
-            cx="930"
-            cy="340"
-            rx="60"
-            ry="35"
-            fill="#E2E8F0"
-          />
+      <div className="absolute left-[590px] top-[175px]">
 
-          {/* Germany */}
-          <circle cx="470" cy="115" r="8" fill="#059669" />
+        <div className="relative">
 
-          <text
-            x="490"
-            y="118"
-            fontSize="18"
-            fontWeight="bold"
-            fill="#0F172A"
-          >
-            Germany
-          </text>
+          <span className="absolute h-10 w-10 -translate-x-3 -translate-y-3 animate-ping rounded-full bg-emerald-400 opacity-40" />
 
-          {/* South Africa */}
-          <circle cx="530" cy="335" r="8" fill="#059669" />
+          <div className="relative h-4 w-4 rounded-full bg-emerald-400 ring-4 ring-emerald-300/30" />
 
-          <text
-            x="550"
-            y="340"
-            fontSize="18"
-            fontWeight="bold"
-            fill="#0F172A"
-          >
-            South Africa
-          </text>
+        </div>
 
-          {/* International */}
-          <circle cx="760" cy="170" r="8" fill="#0EA5E9" />
+        <div className="mt-4 rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur">
 
-          <text
-            x="780"
-            y="175"
-            fontSize="18"
-            fontWeight="bold"
-            fill="#0F172A"
-          >
-            International Clients
-          </text>
+          <h4 className="font-semibold text-slate-900">
+            🇩🇪 Germany
+          </h4>
 
-          {/* Connection lines */}
-          <path
-            d="M470 115 C560 110 650 120 760 170"
-            fill="none"
-            stroke="#10B981"
-            strokeWidth="3"
-            strokeDasharray="12 8"
-          />
+          <p className="mt-1 text-sm text-slate-600">
+            Research Coordination
+          </p>
 
-          <path
-            d="M470 115 C520 170 520 240 530 335"
-            fill="none"
-            stroke="#10B981"
-            strokeWidth="3"
-            strokeDasharray="12 8"
-          />
+        </div>
 
-          <path
-            d="M530 335 C650 320 700 260 760 170"
-            fill="none"
-            stroke="#0EA5E9"
-            strokeWidth="3"
-            strokeDasharray="12 8"
-          />
-        </svg>
+      </div>
+
+      {/* South Africa */}
+
+      <div className="absolute left-[648px] top-[445px]">
+
+        <div className="relative">
+
+          <span className="absolute h-10 w-10 -translate-x-3 -translate-y-3 animate-ping rounded-full bg-emerald-400 opacity-40" />
+
+          <div className="relative h-4 w-4 rounded-full bg-emerald-400 ring-4 ring-emerald-300/30" />
+
+        </div>
+
+        <div className="mt-4 rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur">
+
+          <h4 className="font-semibold text-slate-900">
+            🇿🇦 South Africa
+          </h4>
+
+          <p className="mt-1 text-sm text-slate-600">
+            GIS & Environmental Intelligence
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* Global */}
+
+      <div className="absolute left-[900px] top-[200px]">
+
+        <div className="relative">
+
+          <span className="absolute h-10 w-10 -translate-x-3 -translate-y-3 animate-ping rounded-full bg-sky-400 opacity-40" />
+
+          <div className="relative h-4 w-4 rounded-full bg-sky-400 ring-4 ring-sky-300/30" />
+
+        </div>
+
+        <div className="mt-4 rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur">
+
+          <h4 className="font-semibold text-slate-900">
+            🌍 Global Consulting
+          </h4>
+
+          <p className="mt-1 text-sm text-slate-600">
+            Remote Earth Observation Services
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* Bottom Caption */}
+
+      <div className="absolute bottom-8 left-8 max-w-md rounded-2xl bg-slate-950/70 p-6 backdrop-blur">
+
+        <h3 className="text-xl font-bold text-white">
+          International Collaboration
+        </h3>
+
+        <p className="mt-3 leading-7 text-slate-300">
+          Delivering remote GIS, Earth Observation and environmental
+          intelligence consulting across Europe, Africa and international
+          projects.
+        </p>
 
       </div>
 
